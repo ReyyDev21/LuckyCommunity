@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lucky Community — Roleplay Minecraft</title>
+  <meta name="description" content="Lucky Community - Roleplay Minecraft. Daftar RP, beli skin, dan dapatkan motivasi di komunitas kami." />
+  <link rel="icon" href="https://static.wikia.nocookie.net/minecraft_gamepedia/images/3/32/Grass_Block_JE6_BE3.png" type="image/png">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:#0b1220; color:#e6eef8; overflow-x:hidden;}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:36px auto;padding:28px}
+    header{display:flex;align-items:center;gap:18px}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo img{width:64px;height:64px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.6);}
+    h1{font-size:28px;letter-spacing:1px}
+    .tag{font-size:12px;color:#bcd8ff}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;margin-top:20px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));border-radius:14px;padding:22px;box-shadow:0 10px 40px rgba(2,6,23,.7);border:1px solid rgba(255,255,255,0.03)}
+    .hero-left{padding:18px}
+    .lead{font-size:18px;margin-bottom:12px}
+    .sub{color:#bcd8ff;margin-bottom:18px}
+    .quotes{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+    .quote{background:rgba(255,255,255,0.02);padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+    .quote small{display:block;color:#9fb8e6;margin-top:8px}
+    .store{display:flex;flex-direction:column;gap:12px}
+    .skin{display:flex;align-items:center;gap:14px}
+    .skin .preview{width:96px;height:96px;background:url('https://static.wikia.nocookie.net/minecraft_gamepedia/images/b/bd/Steve.png') center/cover;border-radius:8px;box-shadow:0 10px 30px rgba(2,6,23,.5);}
+    .price{font-weight:700}
+    form .row{display:flex;gap:10px}
+    input,select,textarea{width:100%;padding:10px;border-radius:8px;background:rgba(0,0,0,0.25);border:1px solid rgba(255,255,255,0.04);color:inherit}
+    label{font-size:13px;color:#bcd8ff;margin-bottom:6px;display:block}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:10px;cursor:pointer;border:0;background:linear-gradient(90deg,#ffb656,#ff6b2f);box-shadow:0 8px 30px rgba(255,107,47,.12), inset 0 -6px 20px rgba(0,0,0,.15);color:#111;font-weight:700;transition:all .2s ease;}
+    .btn:hover{transform:scale(1.05);box-shadow:0 0 20px rgba(255,100,0,.4);}
+    footer{margin-top:28px;text-align:center;color:#9fb8e6;font-size:13px}
+    .credits{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:12px}
+    .credit{background:rgba(255,255,255,0.02);padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.03)}
+    .day-night-toggle{position:fixed;top:20px;right:20px;background:#222;border:2px solid #555;border-radius:10px;color:#fff;padding:10px 14px;cursor:pointer;z-index:100;box-shadow:0 0 15px rgba(255,255,255,0.06)}
+    .rain{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:hidden}
+    .drop{position:absolute;width:2px;height:12px;background:rgba(173,216,230,0.7);animation:fall linear infinite}
+    @keyframes fall{0%{transform:translateY(-10px);opacity:1}100%{transform:translateY(100vh);opacity:0}}
+    body.night{background:radial-gradient(circle at top,#000015,#000);color:#d4f4ff}
+    #successMsg{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#00c853;color:#fff;padding:10px 18px;border-radius:8px;box-shadow:0 0 20px rgba(0,200,83,.3);display:none;z-index:300;font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="day-night-toggle" id="toggleMode">🌞 Day Mode</div>
+  <div class="rain" id="rain"></div>
+  <div id="successMsg">Pesan berhasil dikirim!</div>
+
+  <div class="container">
+    <header>
+      <div class="logo">
+        <img src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/3/32/Grass_Block_JE6_BE3.png" alt="Logo"/>
+        <div>
+          <h1>Lucky Community</h1>
+          <div class="tag">Minecraft Roleplay Server</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div class="hero-left">
+        <div class="lead">🌍 Selamat datang di <strong>Lucky Community</strong>!</div>
+        <div class="sub">Gabung ke roleplay Minecraft paling seru! Buat kisahmu sendiri, temukan teman baru, dan jadilah legenda dunia Minecraft.</div>
+
+        <div class="quotes">
+          <div class="quote">“Bangun dunia impianmu, satu blok pada satu waktu.”<small>— Minecraft Legends</small></div>
+          <div class="quote">“Tidak ada batasan dalam imajinasi, kecuali yang kamu buat sendiri.”<small>— Lucky Team</small></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🧾 Pendaftaran Roleplay</h2>
+        <form id="regForm">
+          <label>Nama Lengkap</label>
+          <input type="text" name="fullname" required>
+          <label>IGN Minecraft</label>
+          <input type="text" name="ign" required>
+          <label>Umur</label>
+          <input type="number" name="age" required>
+          <label>Role yang diinginkan</label>
+          <input type="text" name="role" required>
+          <label>Alasan Bergabung</label>
+          <textarea name="reason" rows="3"></textarea>
+          <button class="btn fire-btn" type="submit">🔥 Daftar Sekarang</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:30px;">
+      <h2>🎨 Toko Skin Minecraft</h2>
+      <div class="store">
+        <div class="skin">
+          <div class="preview"></div>
+          <div>
+            <div><strong>Skin Eksklusif Lucky</strong></div>
+            <div class="price">Harga: 15K</div>
+            <button class="btn buy-btn" data-skin="Skin Eksklusif Lucky">🔥 Beli Sekarang</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2025 Lucky Community — Minecraft RP Server</p>
+      <div class="credits">
+        <div class="credit">kazoo — Dev Web</div>
+        <div class="credit">vell — Partner</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const WA_NUMBER = '6287739753515';
+    const successMsg = document.getElementById('successMsg');
+    function showSuccess(){
+      successMsg.style.display='block';
+      setTimeout(()=>successMsg.style.display='none',2500);
+    }
+
+    document.getElementById('regForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const fd = new FormData(this);
+      const data = Object.fromEntries(fd.entries());
+      const text = `Pendaftaran Roleplay%0ANama: ${data.fullname}%0AIGN: ${data.ign}%0AUmur: ${data.age}%0ARole: ${data.role}%0AAlasan: ${data.reason}`;
+      window.open(`https://wa.me/${WA_NUMBER}?text=${text}`,'_blank');
+      showSuccess();
+    });
+
+    document.querySelectorAll('.buy-btn').forEach(b => b.addEventListener('click', function(){
+      const skin = this.getAttribute('data-skin');
+      const text = `Pembelian Skin%0A${skin}%0AHarga: 15K%0AUsername: `;
+      window.open(`https://wa.me/${WA_NUMBER}?text=${text}`,'_blank');
+      showSuccess();
+    }));
+
+    // Mode siang/malam
+    const toggleMode = document.getElementById('toggleMode');
+    toggleMode.addEventListener('click', ()=>{
+      document.body.classList.toggle('night');
+      toggleMode.textContent = document.body.classList.contains('night') ? '🌙 Night Mode' : '🌞 Day Mode';
+    });
+
+    // Efek hujan
+    const rain = document.getElementById('rain');
+    for(let i=0;i<30;i++){
+      const drop = document.createElement('div');
+      drop.classList.add('drop');
+      drop.style.left = Math.random()*100+'%';
+      drop.style.animationDuration = 0.5 + Math.random() * 0.7 + 's';
+      rain.appendChild(drop);
+    }
+  </script>
+</body>
+</html>
